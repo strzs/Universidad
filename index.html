@@ -1,21 +1,47 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Mi Primera Web</title>
+    <title>Formulario a Telegram</title>
 </head>
 <body>
 
-    <h1>¡Hola desde JavaScript!</h1>
+    <h2>Contacto</h2>
 
-    <p id="fecha"></p>
-
-    <p>Bienvenido, <strong>Invitado</strong>.</p>
+    <form id="formulario">
+        <input type="text" id="nombre" placeholder="Tu nombre" required>
+        <br><br>
+        <input type="text" id="mensaje" placeholder="Tu mensaje" required>
+        <br><br>
+        <button type="submit">Enviar</button>
+    </form>
 
     <script>
-        const hoy = new Date();
-        const fecha = hoy.toLocaleDateString('es-CL');
-        document.getElementById("fecha").innerText = "Hoy es: " + fecha;
+        const token = "TU_TOKEN";
+        const chat_id = "TU_CHAT_ID";
+
+        document.getElementById("formulario").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const nombre = document.getElementById("nombre").value;
+            const mensaje = document.getElementById("mensaje").value;
+
+            const texto = `Nuevo mensaje:\nNombre: ${nombre}\nMensaje: ${mensaje}`;
+
+            fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    chat_id: chat_id,
+                    text: texto
+                })
+            })
+            .then(() => alert("Mensaje enviado ✅"))
+            .catch(() => alert("Error ❌"));
+        });
     </script>
 
 </body>
