@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Primera Web</title>
+</head>
+<body>
+
+    <h1>¡Hola desde JavaScript!</h1>
+
+    <p id="fecha"></p>
+
+    <p>Bienvenido, <strong>Invitado</strong>.</p>
+
+    <script>
+        const hoy = new Date();
+        const fecha = hoy.toLocaleDateString('es-CL');
+        document.getElementById("fecha").innerText = "Hoy es: " + fecha;
+    </script>
+
+</body>
+</html>
