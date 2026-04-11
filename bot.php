@@ -36,9 +36,30 @@ foreach ($productos as $p) {
 $token = getenv("8747542210:AAEYCwJZsJDfPthQaLymx_8QN3lcWSIfQlc");
 $chat_id = getenv("8366274105");
 
-file_get_contents("https://api.telegram.org/bot$token/sendMessage?" . http_build_query([
+$url = "https://api.telegram.org/bot$token/sendMessage";
+
+$data = [
     "chat_id" => $chat_id,
     "text" => $respuesta
-]));
+];
+
+$ch = curl_init();
+
+curl_setopt($ch, CURLOPT_URL, $url);
+curl_setopt($ch, CURLOPT_POST, true);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+
+$result = curl_exec($ch);
+$error = curl_error($ch);
+
+curl_close($ch);
+
+// log de error si existe
+if ($error) {
+    error_log("CURL ERROR: " . $error);
+}
+
+error_log("TELEGRAM RESPONSE: " . $result);
 
 ?>
