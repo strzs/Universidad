@@ -1,35 +1,69 @@
-<form id="formulario">
-    <input type="text" id="nombre" placeholder="Tu nombre" required><br><br>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Supermercado</title>
+    <style>
+        body { font-family: Arial; text-align: center; }
+        .pasillo {
+            border: 1px solid #ccc;
+            margin: 15px auto;
+            padding: 10px;
+            width: 60%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
 
-    <select id="pasillo">
-        <option>Pasillo 1</option>
-        <option>Pasillo 2</option>
-        <option>Pasillo 3</option>
-        <option>Pasillo 4</option>
-        <option>Pasillo 5</option>
-    </select><br><br>
+<h1>🛒 Supermercado</h1>
 
-    <input type="text" id="producto" placeholder="Producto" required><br><br>
+<div class="pasillo">
+    <h2>Pasillo 1</h2>
+    <ul><li>Arroz</li><li>Fideos</li><li>Lentejas</li><li>Porotos</li></ul>
+</div>
 
-    <button type="submit">Enviar Pedido</button>
-</form>
+<div class="pasillo">
+    <h2>Pasillo 2</h2>
+    <ul><li>Leche</li><li>Queso</li><li>Yogurt</li><li>Mantequilla</li></ul>
+</div>
+
+<div class="pasillo">
+    <h2>Pasillo 3</h2>
+    <ul><li>Manzana</li><li>Plátano</li><li>Naranja</li><li>Pera</li></ul>
+</div>
+
+<div class="pasillo">
+    <h2>Pasillo 4</h2>
+    <ul><li>Pollo</li><li>Carne</li><li>Pescado</li><li>Jamón</li></ul>
+</div>
+
+<div class="pasillo">
+    <h2>Pasillo 5</h2>
+    <ul><li>Agua</li><li>Jugo</li><li>Bebida</li><li>Energética</li></ul>
+</div>
+
+<h2>Consultar producto</h2>
+
+<input type="text" id="consulta" placeholder="Ej: arroz">
+<button onclick="consultar()">Consultar</button>
 
 <script>
-document.getElementById("formulario").addEventListener("submit", function(e) {
-    e.preventDefault();
+function consultar() {
+    const texto = document.getElementById("consulta").value;
 
     fetch("https://supermercado-fa4d.onrender.com/bot.php", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify({
-            nombre: document.getElementById("nombre").value,
-            pasillo: document.getElementById("pasillo").value,
-            producto: document.getElementById("producto").value
-        })
+        body: JSON.stringify({ mensaje: texto })
     })
-    .then(() => alert("Pedido enviado ✅"))
-    .catch(() => alert("Error ❌"));
-});
+    .then(res => res.text())
+    .then(data => alert(data))
+    .catch(() => alert("Error"));
+}
 </script>
+
+</body>
+</html>
