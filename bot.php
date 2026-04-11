@@ -46,7 +46,9 @@ $inventario = [
 $respuesta = "❌ No tenemos información sobre ese producto.";
 
 foreach ($inventario as $producto => $pasillo) {
-    if (strpos($text, $producto) !== false) {
+
+    // comparación EXACTA por palabras
+    if (in_array($producto, explode(" ", $text))) {
         $respuesta = "✅ Sí, tenemos $producto y está en el $pasillo.";
         break;
     }
