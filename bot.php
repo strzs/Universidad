@@ -1,41 +1,45 @@
 <?php
 
-// Permitir conexión desde frontend (CORS)
 header("Access-Control-Allow-Origin: *");
 header("Access-Control-Allow-Headers: Content-Type");
 
-// Leer JSON correctamente
+// Leer JSON desde la web
 $data = json_decode(file_get_contents("php://input"), true);
 
-// Validar datos
-if (!$data) {
-    echo "No data received";
-    exit;
+$mensaje_usuario = strtolower($data['mensaje'] ?? "");
+
+// Lista de productos
+$productos = [
+    "arroz","fideos","lentejas","porotos",
+    "leche","queso","yogurt","mantequilla",
+    "manzana","plátano","naranja","pera",
+    "pollo","carne","pescado","jamón",
+    "agua","jugo","bebida","energética"
+];
+
+// Buscar producto
+$encontrado = false;
+
+foreach ($productos as $producto) {
+    if (strpos($mensaje_usuario, $producto) !== false) {
+        $respuesta = "✅ Sí, el supermercado tiene $producto.";
+        $encontrado = true;
+        break;
+    }
 }
 
-$nombre = $data['nombre'] ?? 'Sin nombre';
-$pasillo = $data['pasillo'] ?? 'Sin pasillo';
-$producto = $data['producto'] ?? 'Sin producto';
+if (!$encontrado) {
+    $respuesta = "❌ No se tiene información sobre ese producto.";
+}
 
-// Variables de entorno (Render)
+// Enviar a Telegram
 $token = getenv("8747542210:AAEYCwJZsJDfPthQaLymx_8QN3lcWSIfQlc");
 $chat_id = getenv("8366274105");
 
-// Mensaje
-$mensaje = "🛒 Pedido:\n";
-$mensaje .= "Nombre: $nombre\n";
-$mensaje .= "Pasillo: $pasillo\n";
-$mensaje .= "Producto: $producto";
-
-// Enviar a Telegram
-$url = "https://api.telegram.org/bot$token/sendMessage";
-
-$result = file_get_contents($url . "?" . http_build_query([
+file_get_contents("https://api.telegram.org/bot$token/sendMessage?" . http_build_query([
     "chat_id" => $chat_id,
-    "text" => $mensaje
+    "text" => "Consulta web: " . $mensaje_usuario
 ]));
 
-// Debug opcional
-file_put_contents("debug.txt", $mensaje . "\n", FILE_APPEND);
-
-echo "ok";
+// Respuesta a la web
+echo $respuesta;
