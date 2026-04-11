@@ -39,8 +39,7 @@ foreach ($productos as $p) {
 }
 
 // 4. Enviar con cURL
-$token = trim(getenv(("8747542210:AAEYCwJZsJDfPthQaLymx_8QN3lcWSIfQlc"));
-$chat_id = getenv("8366274105");
+$token = "8747542210:AAEYCwJZsJDfPthQaLymx_8QN3lcWSIfQlc";
 
 $url = "https://api.telegram.org/bot$token/sendMessage";
 
