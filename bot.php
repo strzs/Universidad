@@ -21,6 +21,7 @@ if (!$chat_id) {
 }
 
 // 3. Lógica supermercado
+$text = strtolower($update["message"]["text"] ?? "");
 
 $inventario = [
     "Carne" => "Pasillo 1",
