@@ -34,7 +34,7 @@ foreach ($productos as $p) {
 }
 
 $token = getenv("8747542210:AAEYCwJZsJDfPthQaLymx_8QN3lcWSIfQlc");
-$chat_id = getenv("8366274105");
+
 
 $url = "https://api.telegram.org/bot$token/sendMessage";
 
