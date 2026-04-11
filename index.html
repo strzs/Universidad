@@ -8,19 +8,11 @@ document.getElementById("formulario").addEventListener("submit", function(e) {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            nombre: document.getElementById("nombre").value,
-            pasillo: document.getElementById("pasillo").value,
-            producto: document.getElementById("producto").value
-        })
-    })
-    .then(res => res.text())
-    .then(data => {
-        console.log(data);
-        alert("Pedido enviado ✅");
-    })
-    .catch(err => {
-        console.error(err);
-        alert("Error ❌");
-    });
-});
+    nombre: "Test",
+    pasillo: "Pasillo 1",
+    producto: "Arroz"
+  })
+})
+.then(res => res.text())
+.then(console.log);
 </script>
