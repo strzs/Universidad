@@ -18,8 +18,8 @@ $pasillo = $data['pasillo'] ?? 'Sin pasillo';
 $producto = $data['producto'] ?? 'Sin producto';
 
 // Variables de entorno (Render)
-$token = getenv("TOKEN");
-$chat_id = getenv("CHAT_ID");
+$token = getenv("8747542210:AAEYCwJZsJDfPthQaLymx_8QN3lcWSIfQlc");
+$chat_id = getenv("8366274105");
 
 // Mensaje
 $mensaje = "🛒 Pedido:\n";
