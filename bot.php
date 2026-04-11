@@ -1,21 +1,26 @@
 <?php
 
+// 1. Leer datos
 $raw = file_get_contents("php://input");
-
-// LOG seguro (NO archivos)
-error_log("BOT INPUT: " . $raw);
+error_log("INPUT: " . $raw);
 
 $update = json_decode($raw, true);
 
+// 2. Validar
 if (!$update || !isset($update["message"])) {
+    http_response_code(200);
     exit;
 }
 
 $chat_id = $update["message"]["chat"]["id"] ?? null;
 $text = strtolower($update["message"]["text"] ?? "");
 
-if (!$chat_id) exit;
+if (!$chat_id) {
+    http_response_code(200);
+    exit;
+}
 
+// 3. Lógica supermercado
 $productos = [
     "arroz","fideos","lentejas","porotos",
     "leche","queso","yogurt","mantequilla",
@@ -33,8 +38,8 @@ foreach ($productos as $p) {
     }
 }
 
+// 4. Enviar con cURL
 $token = getenv("8747542210:AAEYCwJZsJDfPthQaLymx_8QN3lcWSIfQlc");
-
 
 $url = "https://api.telegram.org/bot$token/sendMessage";
 
@@ -44,7 +49,6 @@ $data = [
 ];
 
 $ch = curl_init();
-
 curl_setopt($ch, CURLOPT_URL, $url);
 curl_setopt($ch, CURLOPT_POST, true);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -55,13 +59,9 @@ $error = curl_error($ch);
 
 curl_close($ch);
 
-// log de error si existe
-if ($error) {
-    error_log("CURL ERROR: " . $error);
-}
+error_log("TELEGRAM: " . $result);
 
-error_log("TELEGRAM RESPONSE: " . $result);
-
+// 5. RESPUESTA A TELEGRAM (CRÍTICO)
 http_response_code(200);
 echo "OK";
 exit;
