@@ -22,11 +22,10 @@ if (!$chat_id) {
 
 // 3. Lógica supermercado
 $productos = [
-    "arroz","fideos","lentejas","porotos",
-    "leche","queso","yogurt","mantequilla",
-    "manzana","plátano","naranja","pera",
-    "pollo","carne","pescado","jamón",
-    "agua","jugo","bebida","energética"
+    "Carne","Queso","Jamon","Leche",
+    "Yogurth","Cereal","Bebidas","Jugos",
+    "Pan","Pasteles","Tortas","Detergente",
+    "Lavaloza"
 ];
 
 $respuesta = "❌ No tenemos información sobre ese producto.";
