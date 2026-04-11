@@ -62,4 +62,8 @@ if ($error) {
 
 error_log("TELEGRAM RESPONSE: " . $result);
 
+http_response_code(200);
+echo "OK";
+exit;
+
 ?>
