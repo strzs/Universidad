@@ -1,14 +1,12 @@
 <?php
 
-header("Access-Control-Allow-Origin: *");
-header("Access-Control-Allow-Headers: Content-Type");
+// Recibir datos de Telegram
+$update = json_decode(file_get_contents("php://input"), true);
 
-// Leer JSON desde la web
-$data = json_decode(file_get_contents("php://input"), true);
+$chat_id = $update["message"]["chat"]["id"];
+$texto = strtolower($update["message"]["text"] ?? "");
 
-$mensaje_usuario = strtolower($data['mensaje'] ?? "");
-
-// Lista de productos
+// Lista del supermercado
 $productos = [
     "arroz","fideos","lentejas","porotos",
     "leche","queso","yogurt","mantequilla",
@@ -17,29 +15,23 @@ $productos = [
     "agua","jugo","bebida","energética"
 ];
 
-// Buscar producto
-$encontrado = false;
+// Respuesta base
+$respuesta = "❌ No tenemos información sobre ese producto.";
 
+// Buscar coincidencia
 foreach ($productos as $producto) {
-    if (strpos($mensaje_usuario, $producto) !== false) {
-        $respuesta = "✅ Sí, el supermercado tiene $producto.";
-        $encontrado = true;
+    if (strpos($texto, $producto) !== false) {
+        $respuesta = "✅ Sí, tenemos $producto en el supermercado.";
         break;
     }
 }
 
-if (!$encontrado) {
-    $respuesta = "❌ No se tiene información sobre ese producto.";
-}
-
-// Enviar a Telegram
+// Enviar respuesta a Telegram
 $token = getenv("8747542210:AAEYCwJZsJDfPthQaLymx_8QN3lcWSIfQlc");
-$chat_id = getenv("8366274105");
 
 file_get_contents("https://api.telegram.org/bot$token/sendMessage?" . http_build_query([
     "chat_id" => $chat_id,
-    "text" => "Consulta web: " . $mensaje_usuario
+    "text" => $respuesta
 ]));
 
-// Respuesta a la web
-echo $respuesta;
+?>
