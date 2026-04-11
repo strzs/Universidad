@@ -21,14 +21,6 @@ if (!$chat_id) {
 }
 
 // 3. Lógica supermercado
-$productos = [
-    "Carne","Queso","Jamon","Leche",
-    "Yogurth","Cereal","Bebidas","Jugos",
-    "Pan","Pasteles","Tortas","Detergente",
-    "Lavaloza"
-];
-
-$respuesta = "❌ No tenemos información sobre ese producto.";
 
 $inventario = [
     "Carne" => "Pasillo 1",
@@ -50,6 +42,8 @@ $inventario = [
 
     "Lavaloza" => "Pasillo 5"
 ];
+
+$respuesta = "❌ No tenemos información sobre ese producto.";
 
 foreach ($inventario as $producto => $pasillo) {
     if (strpos($text, $producto) !== false) {
