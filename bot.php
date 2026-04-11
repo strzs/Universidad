@@ -30,12 +30,35 @@ $productos = [
 
 $respuesta = "❌ No tenemos información sobre ese producto.";
 
-foreach ($productos as $p) {
-    if (strpos($text, $p) !== false) {
-        $respuesta = "✅ Sí, tenemos $p en el supermercado.";
+$inventario = [
+    "Carne" => "Pasillo 1",
+    "Queso" => "Pasillo 1",
+    "Jamon" => "Pasillo 1",
+
+    "Leche" => "Pasillo 2",
+    "Yogurth" => "Pasillo 2",
+    "Cereal" => "Pasillo 2",
+    
+    "Bebidas" => "Pasillo 3",
+    "Jugos" => "Pasillo 3",
+
+    "Pan" => "Pasillo 4",
+    "Pasteles" => "Pasillo 4",
+    "Tortas" => "Pasillo 4",
+    
+    "Detergente" => "Pasillo 5",
+
+    "Lavaloza" => "Pasillo 5"
+];
+
+foreach ($inventario as $producto => $pasillo) {
+    if (strpos($text, $producto) !== false) {
+        $respuesta = "✅ Sí, tenemos $producto y se encuentra en el $pasillo.";
         break;
     }
 }
+
+
 
 // 4. Enviar con cURL
 $token = "8747542210:AAEYCwJZsJDfPthQaLymx_8QN3lcWSIfQlc";
