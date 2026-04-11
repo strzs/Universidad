@@ -21,7 +21,6 @@ if (!$chat_id) {
 }
 
 // 3. Lógica supermercado
-$text = strtolower($update["message"]["text"] ?? "");
 
 $inventario = [
     "Carne" => "Pasillo 1",
@@ -48,7 +47,7 @@ $respuesta = "❌ No tenemos información sobre ese producto.";
 
 foreach ($inventario as $producto => $pasillo) {
     if (strpos($text, $producto) !== false) {
-        $respuesta = "✅ Sí, tenemos $producto y se encuentra en el $pasillo.";
+        $respuesta = "✅ Sí, tenemos $producto y está en el $pasillo.";
         break;
     }
 }
