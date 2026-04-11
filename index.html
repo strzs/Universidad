@@ -1,3 +1,19 @@
+<form id="formulario">
+    <input type="text" id="nombre" placeholder="Tu nombre" required><br><br>
+
+    <select id="pasillo">
+        <option>Pasillo 1</option>
+        <option>Pasillo 2</option>
+        <option>Pasillo 3</option>
+        <option>Pasillo 4</option>
+        <option>Pasillo 5</option>
+    </select><br><br>
+
+    <input type="text" id="producto" placeholder="Producto" required><br><br>
+
+    <button type="submit">Enviar Pedido</button>
+</form>
+
 <script>
 document.getElementById("formulario").addEventListener("submit", function(e) {
     e.preventDefault();
@@ -8,11 +24,12 @@ document.getElementById("formulario").addEventListener("submit", function(e) {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
-    nombre: "Test",
-    pasillo: "Pasillo 1",
-    producto: "Arroz"
-  })
-})
-.then(res => res.text())
-.then(console.log);
+            nombre: document.getElementById("nombre").value,
+            pasillo: document.getElementById("pasillo").value,
+            producto: document.getElementById("producto").value
+        })
+    })
+    .then(() => alert("Pedido enviado ✅"))
+    .catch(() => alert("Error ❌"));
+});
 </script>
